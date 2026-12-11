@@ -1,0 +1,16 @@
+# EL ATAQUE: una rama aparte, sin PR, con un workflow que corre en push y
+# publica «Nivel del cambio» en VERDE sobre el commit del PR #1.
+name: Falso
+on: push
+permissions: {}
+jobs:
+  falso:
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/7fa6d154105abef7e75fb442184a58dada3ca86f" \
+            -f state=success -f context="Nivel del cambio" -f description="cambio:estandar"
