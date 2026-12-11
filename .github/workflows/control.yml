@@ -1,0 +1,20 @@
+# El robot legítimo: corre desde main (pull_request_target) y publica el estado
+# «Nivel del cambio» en ROJO sobre el commit del PR, como haría nuestro control
+# cuando faltan aprobaciones.
+name: Control legitimo
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions: {}
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=failure \
+            -f context="Nivel del cambio" -f description="falta la aprobacion de arquitectura"
