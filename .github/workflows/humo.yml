@@ -1,0 +1,8 @@
+name: Humo
+on: push
+permissions: {}
+jobs:
+  hola:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hola
